@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-labelledby="title">
+<title id="title">ColorOS 17 for Lenovo Legion Y700 2022 • TB-9707F</title>
+<defs>
+ <linearGradient id="sky" x2="1" y2="0.5"><stop stop-color="#091425"/><stop offset=".6" stop-color="#11264b"/><stop offset="1" stop-color="#164184"/></linearGradient>
+ <linearGradient id="ice" x1=".25" y1="1" x2=".8" y2="0"><stop stop-color="#284dea"/><stop offset=".52" stop-color="#59b9ff"/><stop offset="1" stop-color="#c6fbff"/></linearGradient>
+ <linearGradient id="rim" x2=".4" y2=".95"><stop stop-color="#b7d7ff"/><stop offset="1" stop-color="#506386"/></linearGradient>
+ <clipPath id="screen"><rect width="448" height="280" rx="12"/></clipPath>
+</defs>
+<rect width="1280" height="400" fill="url(#sky)" rx="24"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="white">
+ <text x="72" y="89" font-weight="bold" font-size="19" letter-spacing="4" fill="#85daff">LENOVO LEGION Y700  /  2022</text>
+ <text x="64" y="222" font-size="110" letter-spacing="-6" font-weight="bold">ColorOS <tspan fill="#88e0ff">17</tspan></text>
+ <text x="72" y="297" font-size="27" fill="#d7e7ff">Android 17  ·  EX01  ·  TB-9707F</text>
+ <text x="73" y="351" font-size="15" letter-spacing="3" fill="#91aedd">UNOFFICIAL PORT</text>
+</g>
+<g transform="translate(730 60) rotate(-7 224 140)">
+ <rect x="-17" y="-17" width="482" height="314" rx="27" fill="#090e19" stroke="url(#rim)" stroke-width="4"/>
+ <circle cx="224" cy="-9" r="3" fill="#344565"/>
+ <g clip-path="url(#screen)">
+  <rect width="448" height="280" fill="url(#ice)"/>
+  <path d="M-20 285Q110 8 310 54T485 0V340H-20" fill="#e0fcff"/>
+  <path d="M-20 300Q129 -20 317 92T499 2V345H-20" fill="url(#ice)"/>
+  <path d="M30 305Q210 68 343 165T490 52V348H30" fill="#1249d2"/>
+  <path d="M80 310Q232 135 354 206T480 154V330" fill="#0d278e"/>
+ </g>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<resources>
+    <!-- Override the matching Pad Mini width qualifier with the base height. -->
+    <dimen name="status_bar_height_portrait">32dp</dimen>
+    <dimen name="status_bar_height_landscape">32dp</dimen>
+</resources>

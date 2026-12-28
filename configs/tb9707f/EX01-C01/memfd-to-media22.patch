@@ -1,0 +1,104 @@
+--- a/product/etc/build.prop
++++ b/product/etc/build.prop
+@@ -86,7 +86,6 @@
+ aaudio.mmap_exclusive_policy=2
+ aaudio.hw_burst_min_usec=2000
+ audio.timecheck.timeout_duration_ms=8000
+-traced.relay_producer_port=vsock://-1:2010
+ # end of file
+ ro.build.characteristics=nosdcard,tablet
+ ro.oplus.image.product.version=.b5c30892
+@@ -94,3 +93,11 @@
+ ro.bpf.kver_override=5.10.239
+ 
+ sys.use_memfd=true
++
++ro.mediaserver.64b.enable=true
++
++persist.sys.saupwk_test=true
++
++debug.stagefright.ccodec=4
++
++ro.product.cpuinfo=SM8250_AC
+--- a/system_ext/etc/init/init.oplus.debug.rc
++++ b/system_ext/etc/init/init.oplus.debug.rc
+@@ -926,6 +926,7 @@
+     oneshot
+ 
+ service readdump system/system_ext/bin/minidumpreader
++    disabled
+     class main
+     user root
+     group system root shell
+--- a/system_ext/etc/init/oplus_kmsg_wb_helper.rc
++++ b/system_ext/etc/init/oplus_kmsg_wb_helper.rc
+@@ -8,5 +8,3 @@
+ 
+ # ueventd has created and labelled /dev/block/by-name/* by this point, and
+ # /proc/phoenix is available for handing the oplusreserve5 fd to kmsg_wb.
+-on early-boot
+-    start oplus_kmsg_wb_helper
+--- a/vendor/etc/init/hw/init.qcom.rc
++++ b/vendor/etc/init/hw/init.qcom.rc
+@@ -721,7 +721,6 @@
+ 
+ on property:sys.boot_completed=1
+     start qcom-post-boot
+-    start qti-testscripts
+ 
+ 
+ 
+--- a/vendor/etc/selinux/vendor_sepolicy.cil
++++ b/vendor/etc/selinux/vendor_sepolicy.cil
+@@ -23522,3 +23522,51 @@
+ (typeattributeset file_type (tb9707f_audio_tmpfs))
+ (typetransition hal_audio_default tmpfs file tb9707f_audio_tmpfs)
+ (allow hal_audio_default tb9707f_audio_tmpfs (file (read write getattr map)))
++(type tb9707f_hal_camera_default_tmpfs)
++(roletype object_r tb9707f_hal_camera_default_tmpfs)
++(typeattributeset file_type (tb9707f_hal_camera_default_tmpfs))
++(typetransition hal_camera_default tmpfs file tb9707f_hal_camera_default_tmpfs)
++(allow hal_camera_default tb9707f_hal_camera_default_tmpfs (file (read write getattr map)))
++(allow cameraserver tb9707f_hal_camera_default_tmpfs (file (read write getattr map)))
++(type tb9707f_mediaswcodec_tmpfs)
++(roletype object_r tb9707f_mediaswcodec_tmpfs)
++(typeattributeset file_type (tb9707f_mediaswcodec_tmpfs))
++(typetransition mediaswcodec tmpfs file tb9707f_mediaswcodec_tmpfs)
++(allow mediaswcodec tb9707f_mediaswcodec_tmpfs (file (read write getattr map)))
++(allow untrusted_app tb9707f_mediaswcodec_tmpfs (file (read write getattr map)))
++(allow mediacodec tb9707f_mediaswcodec_tmpfs (file (read write getattr map)))
++(type tb9707f_mediacodec_tmpfs)
++(roletype object_r tb9707f_mediacodec_tmpfs)
++(typeattributeset file_type (tb9707f_mediacodec_tmpfs))
++(typetransition mediacodec tmpfs file tb9707f_mediacodec_tmpfs)
++(allow mediacodec tb9707f_mediacodec_tmpfs (file (read write getattr map)))
++(allow untrusted_app tb9707f_mediacodec_tmpfs (file (read write getattr map)))
++(allow mediaswcodec tb9707f_mediacodec_tmpfs (file (read write getattr map)))
++(type tb9707f_hal_power_default_tmpfs)
++(roletype object_r tb9707f_hal_power_default_tmpfs)
++(typeattributeset file_type (tb9707f_hal_power_default_tmpfs))
++(typetransition hal_power_default tmpfs file tb9707f_hal_power_default_tmpfs)
++(allow hal_power_default tb9707f_hal_power_default_tmpfs (file (read write getattr map)))
++(allow system_server tb9707f_hal_power_default_tmpfs (file (read write getattr map)))
++(allow surfaceflinger tb9707f_hal_power_default_tmpfs (file (read write getattr map)))
++(allow audioserver appdomain_tmpfs (file (read write getattr map)))
++(typeattributeset mlstrustedobject (audioserver_tmpfs cameraserver_tmpfs tb9707f_mediaswcodec_tmpfs tb9707f_mediacodec_tmpfs))
++(allow appdomain cameraserver_tmpfs (file (read write getattr map)))
++(allow mediaswcodec appdomain_tmpfs (file (read write getattr map)))
++(type tb9707f_allocator_tmpfs)
++(roletype object_r tb9707f_allocator_tmpfs)
++(typeattributeset file_type (tb9707f_allocator_tmpfs))
++(typetransition hal_allocator_default tmpfs file tb9707f_allocator_tmpfs)
++(allow hal_allocator_default tb9707f_allocator_tmpfs (file (read write getattr map)))
++(allow hal_audio_default tb9707f_allocator_tmpfs (file (read write getattr map)))
++(allow audioserver tb9707f_allocator_tmpfs (file (read write getattr map)))
++(allow audioserver tb9707f_audio_tmpfs (file (read write getattr map)))
++(allow hal_audio_default audioserver_tmpfs (file (read write getattr map)))
++(allow isolated_app appdomain_tmpfs (file (ioctl)))
++(allowx isolated_app appdomain_tmpfs (ioctl file (0x7705)))
++(allow hal_sensors_default system_server_tmpfs (file (read write getattr map)))
++(typeattributeset mlstrustedobject (mediaextractor_tmpfs))
++(allow appdomain mediaextractor_tmpfs (file (read write getattr map)))
++(allow mediaserver mediaextractor_tmpfs (file (read write getattr map)))
++(allow mediacodec appdomain_tmpfs (file (read write getattr map)))
++(allow appdomain tb9707f_mediacodec_tmpfs (file (read write getattr map)))

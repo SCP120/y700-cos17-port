@@ -1,0 +1,6 @@
+da917e7bf89b8df48086f73611884e506e5cc182d4cb8cd0245c6f0ba4e067df  ./my_manifest/build.prop
+ee6522c07783d92d1b411d2ccfdf1596812be6489940eb879d5d5458104b657d  ./my_product/build.prop
+391d48467f97cbe1e86ecaf88c38f28bcbafcba280e5a9c482dbc72191ade294  ./system/system/etc/init/hw/init.rc
+62fc9d490d46c5377abf8729c327e70f7d4a99e978f7c8c3e9d9e3e1437d1348  ./system_ext/etc/init/init.oplus.debug.rc
+2ab52b9e43d6e71b2112484641ff93b0409161ba895c7cbf05382e4d079e0e98  ./system_ext/etc/init/init.oplus.rootdir.rc
+dda212d25f34d6e6517d5eb3eda03fbff08c82bdc3d19f4a5a9c6d94dbc1c506  ./system_ext/etc/init/system_engineermode.rc

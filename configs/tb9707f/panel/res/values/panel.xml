@@ -1,0 +1,8 @@
+<resources>
+    <!-- Rectangular Y700 panel. Use the C.09 base status bar height. -->
+    <dimen name="rounded_corner_radius">0dp</dimen>
+    <dimen name="status_bar_height_portrait">32dp</dimen>
+    <dimen name="status_bar_height_landscape">32dp</dimen>
+    <string name="config_mainBuiltInDisplayCutout" translatable="false"></string>
+    <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false"></string>
+</resources>

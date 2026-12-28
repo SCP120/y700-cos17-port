@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="local.tb9707f.audio" android:versionCode="1" android:versionName="1">
+    <application android:label="Y700 speaker test" android:allowBackup="false">
+        <activity android:name=".SpeakerTest" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

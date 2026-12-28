@@ -1,0 +1,47 @@
+# package	category	required workflow
+com.android.settings	System	Display, sound and font controls
+com.android.launcher	System	Grid, widgets, dock and gestures in both orientations
+com.oplus.camera	Stock camera	Preview, still and video on both lenses
+net.sourceforge.opencamera	Camera control	Verify both Camera2 streams independently
+org.videolan.vlc	Media	Local H264 video, seek, stereo sync and resume
+org.mozilla.firefox	Browser	TLS, WebView handoff and file selection
+org.mozilla.fennec_fdroid	Browser control	TLS, video and keyboard
+com.android.chrome	Browser	Tabs, Vietnamese input and downloads
+com.google.android.gms	Services	Play services enabled, push and location
+com.android.vending	Store	Official Play install and update
+com.google.android.youtube	Video	Playback, rotation, seek, captions and PiP
+com.netflix.mediaclient	DRM	Licensed playback, seek and resolution
+com.spotify.music	Music	Output routing, background playback and media keys
+com.facebook.katana	Social	Scroll feed, rotate and share
+com.facebook.orca	Messaging	Test video call and notification
+com.zing.zalo	Messaging	Vietnamese text, call and notification
+org.telegram.messenger	Messaging	Notification and voice note
+com.whatsapp	Messaging	Call and background delivery
+com.instagram.android	Social	Reels playback and camera preview
+com.ss.android.ugc.trill	Social	Regional TikTok video feed and scrolling
+com.google.android.gm	Mail	Sync test mailbox, attachments and notifications
+com.google.android.apps.maps	Maps	Pan, rotate and location with consent
+com.google.android.apps.docs	Cloud	Upload and reopen disposable file
+com.google.android.apps.photos	Gallery	Decode local photo and video without cloud upload
+com.google.android.inputmethod.latin	Keyboard	Vietnamese composing and landscape layout
+com.google.android.apps.tachyon	Calls	Meet preview, test call, echo cancellation
+us.zoom.videomeetings	Calls	Test meeting and headset routing
+com.microsoft.teams	Work	Join a test meeting and switch apps
+com.microsoft.office.word	Office	Local document editing and reopen
+com.adobe.reader	PDF	Local PDF, zoom and rotate
+org.sufficientlysecure.viewer	PDF control	Local PDF, zoom and rotate
+com.google.android.documentsui	Storage	File picker and external drive
+com.google.android.apps.nbu.files	Storage	Copy test file and compare checksum
+com.shopee.vn	Shopping	Browse and scroll without checkout
+com.grabtaxi.passenger	Transport	Map and keyboard without booking
+com.vng.pubgmobile	Gaming	Frame pacing, multi-touch, resume and thermals
+com.garena.game.kgvn	Gaming	Frame pacing, network and audio
+com.google.android.apps.walletnfcrel	Payments	Record actual compatibility only, no cards or payments
+com.mservice.momotransfer	Finance	Launch and record device eligibility only
+app.organicmaps	Maps control	Offline rendering and rotation
+com.gitlab.mudlej.MjPdfReader	PDF control	Read test fixture and zoom
+org.documentfoundation.libreoffice	Office control	Local document viewing
+org.fossify.filemanager	Files control	Test fixture copy and reopen
+org.fossify.notes	Notes control	Vietnamese input and restart
+org.fossify.gallery	Gallery control	Open a generated test image and rotate
+local.tb9707f.audio	Speaker control	Verify left, right and stereo routing
