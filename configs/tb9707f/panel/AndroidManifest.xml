@@ -1,6 +1,0 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="local.tb9707f.panel" android:versionCode="1">
-    <!-- C.09's panel overlay has priority 700. Keep its color mode table. -->
-    <overlay android:targetPackage="android" android:isStatic="true" android:priority="701" />
-    <application android:hasCode="false" />
-</manifest>

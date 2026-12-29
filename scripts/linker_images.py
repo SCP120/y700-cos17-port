@@ -47,7 +47,7 @@ class Ext4:
         size = u32(self.data, inode + 4)
         # EXT4 short symlinks store their target inside i_block.
         if u16(self.data, inode) >> 12 == 10 and size < 60:
-            return self.data[inode + 40 : inode + 40 + size]
+            return self.data[inode + 40:inode + 40 + size]
         if not size:
             return b""
         if size > len(self.data):
@@ -56,15 +56,13 @@ class Ext4:
         for logical, count, high, block in self.extents(inode + 40):
             # EXT4 marks lengths above 0x8000 as unwritten.
             if high or logical * BLOCK < len(result) or not 0 < count <= 0x8000:
-                raise ValueError(
-                    f"Unsupported control extent {nid=} {logical=} {count=}"
-                )
+                raise ValueError(f"Unsupported control extent {nid=} {logical=} {count=}")
             if (block + count) * BLOCK > len(self.data):
                 raise ValueError("Truncated control extent")
             if logical * BLOCK >= size:
                 raise ValueError("Control extent starts beyond file size")
             result.extend(bytes(logical * BLOCK - len(result)))
-            result.extend(self.data[block * BLOCK : (block + count) * BLOCK])
+            result.extend(self.data[block * BLOCK:(block + count) * BLOCK])
         # A final sparse hole has no following extent. The Lenovo Wi-Fi HAL
         # ends with eight such bytes. Bound expansion to the input image.
         return bytes(result[:size]).ljust(size, b"\0")
@@ -78,7 +76,7 @@ class Ext4:
             if length < 8 + size:
                 raise ValueError("Invalid directory record")
             if child:
-                entries[data[offset + 8 : offset + 8 + size].decode()] = child
+                entries[data[offset + 8:offset + 8 + size].decode()] = child
             offset += length
         return entries
 
@@ -99,15 +97,12 @@ class Erofs:
         end = start + (64 if fmt & 1 else 32) + (8 + attrs * 4 if attrs else 0)
         layout = fmt >> 1
         if layout == 0:
-            return self.data[block * BLOCK : block * BLOCK + size]
+            return self.data[block * BLOCK:block * BLOCK + size]
         if layout == 2:
             tail = size % BLOCK
-            return (
-                self.data[block * BLOCK : block * BLOCK + size - tail]
-                + self.data[end : end + tail]
-            )
+            return self.data[block * BLOCK:block * BLOCK + size - tail] + self.data[end:end + tail]
         header = (end + 7) & ~7
-        if layout != 3 or self.data[header + 6 : header + 8] != b"\0\0":
+        if layout != 3 or self.data[header + 6:header + 8] != b"\0\0":
             raise ValueError(f"Unsupported compression at {nid}")
         return self.decompress(header, size, block)
 
@@ -123,38 +118,32 @@ class Erofs:
         stop = 0
         for index in range(count):
             if index == stop:
-                compact = (
-                    flags & 1 and prefix <= index < prefix + (count - prefix) // 16 * 16
-                )
+                compact = flags & 1 and prefix <= index < prefix + (count - prefix) // 16 * 16
                 length, bits = (16, 14) if compact else (2, 16)
                 stop = index + length
                 end = offset + (32 if compact else 8)
-                pack = int.from_bytes(self.data[offset : end - 4], "little")
+                pack = int.from_bytes(self.data[offset:end - 4], "little")
                 offset = end
                 if physical is None:
                     physical = u32(self.data, offset - 4) + (0 if flags & 2 else 1)
-            entry = pack & 0x3FFF
+            entry = pack & 0x3fff
             pack >>= bits
             kind = entry >> 12
             if kind == 2:
                 if entry & 0x800 and flags & 2:
-                    heads[-1][2] = entry & 0x7FF
+                    heads[-1][2] = entry & 0x7ff
                 continue
-            heads.append([index * BLOCK + (entry & 0xFFF), kind, 1])
+            heads.append([index * BLOCK + (entry & 0xfff), kind, 1])
         if heads and heads[-1][0] == size:
             heads.pop()
         if not heads or heads[0][0] or sum(h[2] for h in heads) != blocks:
-            raise ValueError(
-                f"Invalid cluster map at {header}, {blocks=}, {heads[:10]}"
-            )
+            raise ValueError(f"Invalid cluster map at {header}, {blocks=}, {heads[:10]}")
         result = bytearray()
-        library = (
-            ctypes.util.find_library("lz4") or "/opt/homebrew/opt/lz4/lib/liblz4.dylib"
-        )
+        library = ctypes.util.find_library("lz4") or "/opt/homebrew/opt/lz4/lib/liblz4.dylib"
         lz4 = ctypes.CDLL(library)
         for i, (start, kind, span) in enumerate(heads):
             end = heads[i + 1][0] if i + 1 < len(heads) else size
-            raw = self.data[physical * BLOCK : (physical + span) * BLOCK]
+            raw = self.data[physical * BLOCK:(physical + span) * BLOCK]
             physical += span
             width = end - start
             if width <= 0 or kind not in (0, 1) or len(raw) != span * BLOCK:
@@ -166,9 +155,7 @@ class Erofs:
             buffer = ctypes.create_string_buffer(width)
             got = lz4.LZ4_decompress_safe_partial(raw, buffer, len(raw), width, width)
             if got != width:
-                raise ValueError(
-                    f"Invalid LZ4 at {header}, {start=}, {width=}, {got=}, {span=}"
-                )
+                raise ValueError(f"Invalid LZ4 at {header}, {start=}, {width=}, {got=}, {span=}")
             result.extend(buffer.raw)
         if len(result) != size:
             raise ValueError("Truncated EROFS file")
@@ -178,7 +165,7 @@ class Erofs:
         data = self.read(nid)
         entries = {}
         for offset in range(0, len(data), BLOCK):
-            chunk = data[offset : offset + BLOCK]
+            chunk = data[offset:offset + BLOCK]
             limit = u16(chunk, 8)
             for pos in range(0, limit, 12):
                 start = u16(chunk, pos + 8)

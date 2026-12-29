@@ -1,23 +1,24 @@
-![ColorOS 17 for Lenovo Legion Y700 2022](assets/y700.svg)
+![ColorOS 17 on Lenovo Legion Y700](assets/y700.svg)
 
-# ColorOS 17 for the Lenovo Legion Y700 (2022)
+# ColorOS 17.0.1 for Lenovo Legion Y700 (2022)
 
-An unofficial Android 17 port for **TB-9707F PRC only**. This project pairs OPPO Pad Mini EX01 userspace with Lenovo hardware support for the Snapdragon 870, the 1600 × 2560 panel and both tablet cameras.
+**Media32 · TB-9707F PRC only · EX01 C.01 · Android 17**
 
-[Build status](DOWNLOADS.md) · [Compatibility](COMPATIBILITY.md) · [Changes](CHANGELOG.md) · [Verification](INSTALL.md) · [Build notes](BUILD.md) · [Credits](CREDITS.md)
+[Downloads and checksums](DOWNLOADS.md) · [Upgrade requirements](INSTALL.md) · [Build the framework](BUILD.md) · [Test results](VERIFICATION.md) · [Credits](CREDITS.md)
 
-> **Private engineering preview · Media22**
-> The image set is development-signed. No installation or OTA update is offered. Other Y700 generations and Xiaomi or OPPO devices are unsupported.
+This unofficial development build pairs OPPO Pad Mini OPD2516_17.0.1.200(EX01) userspace with Lenovo hardware support. The Media32 patch targets a Facebook display issue. It changes a base application window requesting HDR with exactly 2× headroom to standard color mode and 1× headroom. This can dim highlights. It leaves other requests alone in the [240-case simulation](framework/guards.py).
 
-## What works so far
+The Y700 demo shows split screen, a floating clock, lock screen customization, Smart Sidebar and OPPO Share discovery. File transfer was not tested. The tablet reported 120 Hz selected. The video is 30 fps.
 
-Earlier EX01 trials reached the launcher with encrypted storage and enforcing SELinux. The camera saved front and rear photos and switched lenses. Media22 changes the way the camera draws the selected mode label. Its hardware results are still pending.
+## Before downloading
 
-| Component | Candidate |
-|---|---|
-| Hardware | Lenovo TB-9707F, Snapdragon 870 |
-| System | OPD2516_17.0.1.200(EX01), Android 17 |
-| Firmware reference | ZUI 15.0.418, slot A |
-| Package | v1.0.0-beta.1 · Media22 · offline verification only |
+This is a development-signed upgrade for an existing **Media28 slot A** setup. Do not use it for a stock installation, a different partition layout or another Y700 generation. There is no OTA. Keep the matching rollback set and leave donor updates disabled. Charging, thermal behavior and complete stock restoration require separate review.
 
-Read the [known issues](KNOWN-ISSUES.md) before considering this build. Keep the donor updater disabled. Report only reproducible problems with the exact build, expected behavior and actual result. Remove personal data from any evidence.
+## What's in this tree
+
+- [Framework patch](framework/FeedWindow.java) and a reproducible framework build from a matching Media28 JAR
+- [File changes](manifests/changes.tsv) with the SHA-256 before and after each of 693 replacements
+- [Filesystem verifier](scripts/verify.py) and [unsigned image reconstruction](scripts/reconstruct.py) with private inputs
+- [Image hashes](manifests/SHA256SUMS) for the ten distributed images
+
+This is the Media28-to-Media32 change set. The proprietary OS, kernel source, private signing files and complete donor-to-ROM build environment are outside this tree. GitHub's source ZIP is not flashable.

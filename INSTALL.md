@@ -1,25 +1,36 @@
-# Verify the private archive
+# Media32 upgrade scope
 
-**Stop before flashing.** This ZIP contains ten engineering images. Recovery, local update and fastboot update cannot install it as a ROM package.
+**Stop if you are on stock ZUI, Media22, an unknown build or a slot other than A.** This package contains raw images for an existing TB-9707F PRC Media28 layout. A matching model name alone is insufficient. Do not use recovery ZIP installation or the Media22 installer.
 
-Use Python 3.11 or newer from the source directory. Keep the trusted source copy and checksum separate from the archive. Check the outer digest against the maintainer record, then verify the member list, embedded manifest and every image without extraction.
+## Read-only preflight
 
-### macOS or Linux
+Back up user data separately. Preserve a verified Media28 rollback set and a working recovery path. Compare all ten saved images with [the baseline manifest](manifests/Media28.sha256) on the host. Connect only the target tablet for these checks.
 
-```sh
-python3 installer/beta.py /path/to/archive.zip
-```
+~~~sh
+manifest="$PWD/manifests/Media28.sha256"
+(cd /path/to/Media28 && shasum -a 256 -c "$manifest")
+adb shell getprop ro.product.model
+adb shell getprop ro.boot.slot_suffix
+adb shell getprop ro.boot.vbmeta.digest
+~~~
 
-### Windows PowerShell
+Expected results are TB-9707F, _a and the Media28 boot digest below. Stop on any mismatch.
 
-```powershell
-py -3 installer/beta.py C:\ROM\archive.zip
-```
+~~~text
+cc8c81341c60eac860fa6d8719e00a4b26d29780393b3040ffeb3c0e3ec75fe8
+~~~
 
-Expect ten OK lines and exit code zero. Stop on any failure. Do not edit the manifest to make an image pass.
+## Recorded lab procedure
 
-### Optional stock property check
+The validated transition used an unlocked tablet, product tb9707f, active slot A, no pending snapshot update and userspace fastboot for logical partitions. Each logical partition already matched the following image length. No partition resize was part of this transition.
 
-Only after owner clearance for USB, install Android platform-tools and append `--preflight` to the verification command. This reads one authorized ADB device. It checks the model, slot A, unlocked state and recorded 15.0.418 build string. Missing or unexpected properties stop the check. A match does not establish recovery readiness or authorize an installation.
+| Partition | Image bytes | Mode |
+|---|---:|---|
+| system_a | 6,684,504,064 | fastbootd |
+| system_ext_a | 987,922,432 | fastbootd |
+| product_a | 189,415,424 | fastbootd |
+| vbmeta_system_a | 2,688 | bootloader fastboot |
 
-No partition writes, reboots, unlocking or erases are implemented. See [recovery status](RECOVERY.md).
+The maintainer wrote those four images in table order, checking logical sizes before and after, then rebooted. The other six images match Media28. Do not mix builds, wipe, relock or use a generic flash-all script. This record covers one lab upgrade. A stock installation and a complete recovery rehearsal are outside its scope.
+
+The tested Media32 boot digest was `0e5309d8973ec61663354978032dd2b6e26314b98558fc1dd56163f5d0b45c7b`. Check boot completion, encryption and enforcing SELinux against the [test record](VERIFICATION.md). Do not share device identifiers or unredacted logs.

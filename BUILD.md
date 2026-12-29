@@ -1,37 +1,35 @@
-# Reproduce Media22 offline
+# Rebuild the Media32 framework
 
-## Restore the signed image set
+The tested host used macOS, Python 3.12, liblz4, JDK 17, Android SDK command-line tools with smali 3.0.9 and Build Tools 36.0.0. Set ANDROID_HOME to an absolute SDK path. Use only the matching Media28 images and fresh working paths outside this checkout. Run commands from the source root.
 
-The input is the exact [EX01 memfd baseline](installer/memfd.sha256). The six private Zstandard patches contain firmware-derived bytes and must stay outside Git. Use Bash, shasum, Zstandard and a new local output path. On macOS use an APFS volume for the clone operation.
+~~~sh
+set -eu
+base=/path/to/Media28
+work=$(mktemp -d)
+python3 -B scripts/extract_framework.py "$base/system.img" "$work/original.jar"
+bash framework/rebuild.sh "$work/original.jar" "$work/framework"
+~~~
 
-```sh
-bash installer/replay.sh /private/memfd /private/private-delta /private/restored
-python3 installer/beta.py /private/rebuilt.zip --pack /private/restored
-```
+The script checks the input hash, rewrites the primary DEX, compacts duplicate code items, compares the disassembly, runs the guard cases and aligns the JAR. Expected results are 6,463 classes, one changed, zero missing and 240 guard cases with one match. The final fit.jar must match the system/framework/oplus-framework.jar row of [changes.tsv](manifests/changes.tsv). Keep the working directory private because it contains donor code.
 
-The replay checks ten original images and six [delta hashes](installer/delta.sha256). It carries forward boot, dtbo, recovery and system. It reconstructs odm, product, system_ext, vbmeta, vbmeta_system and vendor. All ten outputs must match [Media22](installer/Media22.sha256). Use Python 3.12 for the recorded ZIP layout. If packing fails, quarantine the incomplete file and choose a fresh destination.
+## Compare the signed package with Media28
 
-## Review source changes
+Use the [download instructions](DOWNLOADS.md) first. Set candidate to the directory containing the ten extracted images.
 
-Use a disposable copy of the extracted memfd files with product, system_ext and vendor directories. Set CONFIG to the absolute path of [the EX01 profile](configs/tb9707f/EX01-C01/). Run from the extracted root.
+~~~sh
+candidate=/path/to/Media32
+python3 -B scripts/verify.py "$base" --candidate "$candidate"
+~~~
 
-```sh
-shasum -a 256 -c "$CONFIG/original.sha256"
-patch -p1 < "$CONFIG/memfd-to-media22.patch"
-shasum -a 256 -c "$CONFIG/expected.sha256"
-```
+The verifier checks the pinned change list, file contents, ownership, modes, timestamps, links and extended attributes. Expect 277 paths in product, 3,288 in system_ext and 11,134 in system. The three partitions contain 4, 327 and 362 replacements respectively. Compare all ten image hashes separately. Filesystem equivalence alone cannot verify a signature.
 
-The patch covers media service selection, tracing, processor label, init and SELinux changes. The [added libraries](configs/tb9707f/EX01-C01/media22-libs.sha256), camera SDK, compiled ODM policy, image metadata and signatures require separate inputs. The private delta preserves them. The [base builder](scripts/build-export.sh) alone cannot regenerate this signed trial from an OPPO OTA.
+## Maintainer reconstruction
 
-## Check the camera sources
+The build also regenerated ART artifacts and fs-verity records. Reproducing that entire process from public inputs is outside this source snapshot. On APFS, the maintainer can replay the resulting replacements using the original private delta ZIP and compressed EROFS donor image. Both are hash-pinned in the script. The ten base files must match [Media28](manifests/Media28.sha256). Use a fresh output path on the same volume as the base. Leave Python assertions enabled.
 
-Use JDK 21 with Java 17 language support and Android SDK platform 36. Set ANDROID_JAR to the platform android.jar. Run from the repository root on macOS or Linux.
+~~~sh
+python3 -B scripts/reconstruct.py "$base" /private/TB9707F-offline-only.zip /private/donor.img "$work/unsigned"
+python3 -B scripts/verify.py "$base" --candidate "$work/unsigned"
+~~~
 
-```sh
-classes=$(mktemp -d)
-javac --release 17 -cp "$ANDROID_JAR" -d "$classes" tools/camera/*.java
-java -cp "$classes:$ANDROID_JAR" com.oplus.ocs.camera.producer.info.Tb9707fCameraRolesTest
-python3 -B -m unittest discover -s tests -p test_beta.py
-```
-
-The Java test covers camera role assignment. It does not execute Android UI code or validate the final camera viewfinder.
+These three reconstructed images are **unsigned**. Never flash them. This step does not create vbmeta_system or reproduce the signed release. See [verification](VERIFICATION.md) for the signed candidate.

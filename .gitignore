@@ -18,3 +18,11 @@ __pycache__/
 *.class
 *.jks
 *.keystore
+
+*.dex
+*.zip.*
+*.old
+*.new
+*.log
+
+.ruff_cache/
