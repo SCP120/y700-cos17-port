@@ -7,3 +7,5 @@ This build narrows a display adjustment to Facebook base windows requesting 2× 
 Download **all 16 numbered ZIP parts**. Check PARTS.sha256, join in order, check ARCHIVE.sha256 and use a ZIP64 extractor. Verify all ten images against SHA256SUMS. See VERIFICATION.md for the hardware results. GitHub's automatic source archives do not contain ROM images. Do not use Media22 tools.
 
 [Download instructions](https://github.com/SCP120/y700-cos17-port/blob/release/media32/DOWNLOADS.md) · [Upgrade requirements](https://github.com/SCP120/y700-cos17-port/blob/release/media32/INSTALL.md)
+
+[SourceForge tooling and checksum](https://sourceforge.net/projects/y700-cos17-port/files/Media32/) · [MIT license for the original tools](https://github.com/SCP120/y700-cos17-port/blob/release/media32/LICENSE). The tooling ZIP contains no firmware.

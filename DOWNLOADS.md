@@ -2,9 +2,15 @@
 
 **TB-9707F PRC only.** Read the [Media28 requirements](INSTALL.md) before downloading. This is an image archive for an existing port. It cannot be installed through recovery.
 
-Check [GitHub Releases](https://github.com/SCP120/y700-cos17-port/releases) for the **media32** tag. While the release is a draft, only maintainers can access it. No SourceForge mirror is verified.
+Check [GitHub Releases](https://github.com/SCP120/y700-cos17-port/releases) for the **media32** tag. While the release is a draft, only maintainers can access it. The automatic source downloads contain code and documentation only.
 
-## Get the files
+## SourceForge
+
+[Media32 files](https://sourceforge.net/projects/y700-cos17-port/files/Media32/) · [MIT-licensed tooling](https://sourceforge.net/projects/y700-cos17-port/files/Media32/Y700-Media32-tooling.zip/download) · [ROM checksum](https://sourceforge.net/projects/y700-cos17-port/files/Media32/Y700-TB9707F-EX01-Media32.zip.sha256/download)
+
+The tooling ZIP and checksum contain no firmware. A single-file mirror is available only if the separate 8,096,820,741-byte image archive appears in the folder. Check it against the archive hash and skip the join step when using a complete ZIP.
+
+## Get the GitHub parts
 
 1. Download all 16 numbered parts, from `.001` through `.016`, into one fresh folder. Keep their names unchanged. Ignore the automatic source archives when looking for ROM images.
 2. The parts total **8,096,820,741 bytes**. Allow space for the parts, another copy for the joined ZIP and about 8.6 GB for extraction.

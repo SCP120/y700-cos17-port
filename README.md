@@ -22,3 +22,7 @@ This is a development-signed upgrade for an existing **Media28 slot A** setup. D
 - [Image hashes](manifests/SHA256SUMS) for the ten distributed images
 
 This is the Media28-to-Media32 change set. The proprietary OS, kernel source, private signing files and complete donor-to-ROM build environment are outside this tree. GitHub's source ZIP is not flashable.
+
+## License and public files
+
+The original tooling and its documentation are available under the [MIT License](LICENSE). Firmware, third-party components and trademarks are excluded. [SourceForge](https://sourceforge.net/projects/y700-cos17-port/files/Media32/) hosts the standalone tooling, README and ROM checksum.
