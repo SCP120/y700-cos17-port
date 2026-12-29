@@ -1,5 +1,7 @@
 # Rebuild the Media32 framework
 
+For the four signed upgrade images, use the [offline kit](LOCAL-BUILD.md). This guide covers development work on the Lenovo Legion Y700 Gen 1 (2022), TB-9707F only.
+
 The tested host used macOS, Python 3.12, liblz4, JDK 17, Android SDK command-line tools with smali 3.0.9 and Build Tools 36.0.0. Set ANDROID_HOME to an absolute SDK path. Use only the matching Media28 images and fresh working paths outside this checkout. Run commands from the source root.
 
 ~~~sh
@@ -33,3 +35,13 @@ python3 -B scripts/verify.py "$base" --candidate "$work/unsigned"
 ~~~
 
 These three reconstructed images are **unsigned**. Never flash them. This step does not create vbmeta_system or reproduce the signed release. See [verification](VERIFICATION.md) for the signed candidate.
+
+## Generate a local upgrade patch
+
+From the checkout root, use Python 3.11+ and an existing empty output directory. Supply the matching signed Media28 and Media32 image directories. The generator verifies the four inputs in each directory and writes only changed blocks into a new patch ZIP.
+
+~~~sh
+python3 -m scripts.make_patch /path/to/Media28 /path/to/Media32 /path/to/output
+~~~
+
+Compare the printed digest with [the kit patch digest](manifests/patch.sha256). Compression-library differences can change the ZIP hash. The user tool accepts only the pinned patch. Keep generated archives out of Git.

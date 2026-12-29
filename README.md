@@ -1,28 +1,53 @@
-![ColorOS 17 on Lenovo Legion Y700](assets/y700.svg)
+# ColorOS 17 for Lenovo Legion Y700 Gen 1 (2022)
 
-# ColorOS 17.0.1 for Lenovo Legion Y700 (2022)
+An unofficial port of **ColorOS 17.0.1 (Android 17)** from the OPPO Pad Mini to the original 8.8-inch Lenovo Legion Y700 with Snapdragon 870.
 
-**Media32 · TB-9707F PRC only · EX01 C.01 · Android 17**
+> [!IMPORTANT]
+> **Media32 Beta is an upgrade for Gen 1 tablets already running Media28 on slot A.**
+> Check the model number under **Settings → About device**. It must be **TB-9707F** (China model).
+> Stop if you’re on stock ZUI, Media22, a different slot or a later Y700 generation.
 
-[Downloads and checksums](DOWNLOADS.md) · [Upgrade requirements](INSTALL.md) · [Build the framework](BUILD.md) · [Test results](VERIFICATION.md) · [Credits](CREDITS.md)
+[Watch the 60-second demo](https://x.com/SCP120/status/2137785954060706191) · [Read the upgrade guide](INSTALL.md) · [View the beta release](https://github.com/SCP120/y700-cos17-port/releases/tag/media32)
 
-This unofficial development build pairs OPPO Pad Mini OPD2516_17.0.1.200(EX01) userspace with Lenovo hardware support. The Media32 patch targets a Facebook display issue. It changes a base application window requesting HDR with exactly 2× headroom to standard color mode and 1× headroom. This can dim highlights. It leaves other requests alone in the [240-case simulation](framework/guards.py).
+![ColorOS 17 on the first-generation Lenovo Legion Y700](assets/y700.svg)
 
-The Y700 demo shows split screen, a floating clock, lock screen customization, Smart Sidebar and OPPO Share discovery. File transfer was not tested. The tablet reported 120 Hz selected. The video is 30 fps.
+## Get Media32
 
-## Before downloading
+If you already have a Media28 backup, **use the local kit**. It saves nearly 8 GB of downloading. Both routes give you the same four signed upgrade images.
 
-This is a development-signed upgrade for an existing **Media28 slot A** setup. Do not use it for a stock installation, a different partition layout or another Y700 generation. There is no OTA. Keep the matching rollback set and leave donor updates disabled. Charging, thermal behavior and complete stock restoration require separate review.
+| Choose one | Download | What you get |
+|---|---|---|
+| Build locally from your Media28 backup | [Local kit · 189 MB](https://github.com/SCP120/y700-cos17-port/releases/download/media32/Y700-Media32-local-kit.zip) | Python tool and patch for the four changed images |
+| Get all ten images | [Full ROM · 8.10 GB](https://downloads.sourceforge.net/project/y700-cos17-port/Media32/Y700-TB9707F-EX01-Media32.zip) | One ZIP from SourceForge |
 
-## What's in this tree
+[Checksums and GitHub mirror](DOWNLOADS.md) · [Local build instructions for Windows, macOS and Linux](LOCAL-BUILD.md)
 
-- [Framework patch](framework/FeedWindow.java) and a reproducible framework build from a matching Media28 JAR
-- [File changes](manifests/changes.tsv) with the SHA-256 before and after each of 693 replacements
-- [Filesystem verifier](scripts/verify.py) and [unsigned image reconstruction](scripts/reconstruct.py) with private inputs
-- [Image hashes](manifests/SHA256SUMS) for the ten distributed images
+Neither ZIP is a recovery installer. The full ROM has the same Media28 requirement. Back up your data and keep all ten original Media28 images for rollback.
 
-This is the Media28-to-Media32 change set. The proprietary OS, kernel source, private signing files and complete donor-to-ROM build environment are outside this tree. GitHub's source ZIP is not flashable.
+## Build locally in one command
 
-## License and public files
+Extract the local kit and leave the inner patch ZIP intact. Open a terminal in the folder containing `scripts`. With Python 3.11 or newer, run the following command, replacing `../Media28` with your backup folder.
 
-The original tooling and its documentation are available under the [MIT License](LICENSE). Firmware, third-party components and trademarks are excluded. [SourceForge](https://sourceforge.net/projects/y700-cos17-port/files/Media32/) hosts the [complete Media32 ROM ZIP](https://downloads.sourceforge.net/project/y700-cos17-port/Media32/Y700-TB9707F-EX01-Media32.zip), standalone tooling, README and ROM checksum.
+~~~sh
+python3 scripts/local_build.py ../Media28 --output ../Media32
+~~~
+
+On Windows, use `py -3` in place of `python3`. Choose a new output folder with at least 7.87 GB of free space.
+
+The tool checks your backup and patch, then rebuilds `system.img`, `system_ext.img`, `product.img` and `vbmeta_system.img`. It checks all four against the [release hashes](manifests/SHA256SUMS). It runs offline and never flashes your tablet. Follow the [device checks](INSTALL.md) before using the images.
+
+## What’s in this beta?
+
+- **Tablet features.** The [demo](https://x.com/SCP120/status/2137785954060706191) shows resizable split screen, floating windows, lock screen customization and Smart Sidebar. OPPO Share opened and searched for devices. File transfer is untested.
+- **Facebook HDR adjustment.** Media32 limits brightness boosts for specific Facebook windows. Highlights may look dimmer. The display still advertises HDR support.
+- **Known limits.** Scrolling tests recorded dropped frames. The demo was filmed at 30 fps with 120 Hz selected on the tablet. Charging, thermal behavior and full stock restoration still need separate review. See the [test results](VERIFICATION.md).
+
+This build uses development signatures. Keep OPPO system updates disabled. There is no OTA update for this port.
+
+## For developers
+
+[Build the framework from source](BUILD.md) · [Inspect the HDR patch](framework/FeedWindow.java) · [Review 693 file changes](manifests/changes.tsv) · [Credits](CREDITS.md)
+
+The local kit reconstructs signed images from binary differences. The framework build is separate and starts from the Media28 framework JAR. This repository excludes the full proprietary OS build environment, kernel source and private signing keys.
+
+The [MIT license](LICENSE) covers our original tools and documentation. It excludes firmware, binary patch data, third-party components and trademarks.

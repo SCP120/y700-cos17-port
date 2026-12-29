@@ -1,8 +1,12 @@
 # Media32 downloads
 
-**TB-9707F PRC only.** Read the [Media28 requirements](INSTALL.md) before downloading. This is an image archive for an existing port. It cannot be installed through recovery.
+**Lenovo Legion Y700 Gen 1 (2022), China model TB-9707F only.** Read the [Media28 requirements](INSTALL.md) before downloading. This is an image archive for an existing port. It cannot be installed through recovery.
 
-Check [GitHub Releases](https://github.com/SCP120/y700-cos17-port/releases) for the **media32** tag. While the release is a draft, only maintainers can access it. The automatic source downloads contain code and documentation only.
+## Local upgrade kit · 189 MB
+
+[Download the kit](https://github.com/SCP120/y700-cos17-port/releases/download/media32/Y700-Media32-local-kit.zip) · [Kit SHA-256](https://github.com/SCP120/y700-cos17-port/releases/download/media32/Y700-Media32-local-kit.zip.sha256) · [Instructions](LOCAL-BUILD.md)
+
+If you have the matching Media28 images, use the kit offline instead of downloading the full ROM. Skip the multipart instructions below. GitHub’s automatic source archives exclude the binary patch.
 
 ## SourceForge
 
@@ -36,9 +40,9 @@ Stop on any error. The joined ZIP SHA-256 is
 
 [Part hashes](manifests/PARTS.sha256) · [Archive hash](manifests/ARCHIVE.sha256) · [Image hashes](manifests/SHA256SUMS) · [Verification notes](VERIFICATION.md)
 
-## Direct links after publication
+## GitHub mirror · full ROM
 
-The links below require the published media32 tag. They do not work for a draft.
+These parts belong to the [Media32 Beta release](https://github.com/SCP120/y700-cos17-port/releases/tag/media32).
 
 [Part 001](https://github.com/SCP120/y700-cos17-port/releases/download/media32/Y700-TB9707F-EX01-Media32.zip.001) · [Part 002](https://github.com/SCP120/y700-cos17-port/releases/download/media32/Y700-TB9707F-EX01-Media32.zip.002) · [Part 003](https://github.com/SCP120/y700-cos17-port/releases/download/media32/Y700-TB9707F-EX01-Media32.zip.003) · [Part 004](https://github.com/SCP120/y700-cos17-port/releases/download/media32/Y700-TB9707F-EX01-Media32.zip.004)
 
