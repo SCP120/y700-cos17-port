@@ -8,7 +8,7 @@ Check [GitHub Releases](https://github.com/SCP120/y700-cos17-port/releases) for 
 
 [Media32 files](https://sourceforge.net/projects/y700-cos17-port/files/Media32/) · [MIT-licensed tooling](https://sourceforge.net/projects/y700-cos17-port/files/Media32/Y700-Media32-tooling.zip/download) · [ROM checksum](https://sourceforge.net/projects/y700-cos17-port/files/Media32/Y700-TB9707F-EX01-Media32.zip.sha256/download)
 
-The tooling ZIP and checksum contain no firmware. A single-file mirror is available only if the separate 8,096,820,741-byte image archive appears in the folder. Check it against the archive hash and skip the join step when using a complete ZIP.
+The tooling ZIP and checksum contain no firmware. [Download the complete ROM ZIP](https://downloads.sourceforge.net/project/y700-cos17-port/Media32/Y700-TB9707F-EX01-Media32.zip) (8,096,820,741 bytes). Check it against the archive hash, skip the join step and verify the extracted images as described below.
 
 ## Get the GitHub parts
 

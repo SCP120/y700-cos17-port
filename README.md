@@ -25,4 +25,4 @@ This is the Media28-to-Media32 change set. The proprietary OS, kernel source, pr
 
 ## License and public files
 
-The original tooling and its documentation are available under the [MIT License](LICENSE). Firmware, third-party components and trademarks are excluded. [SourceForge](https://sourceforge.net/projects/y700-cos17-port/files/Media32/) hosts the standalone tooling, README and ROM checksum.
+The original tooling and its documentation are available under the [MIT License](LICENSE). Firmware, third-party components and trademarks are excluded. [SourceForge](https://sourceforge.net/projects/y700-cos17-port/files/Media32/) hosts the [complete Media32 ROM ZIP](https://downloads.sourceforge.net/project/y700-cos17-port/Media32/Y700-TB9707F-EX01-Media32.zip), standalone tooling, README and ROM checksum.

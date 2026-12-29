@@ -4,7 +4,11 @@ Development-signed build for TB-9707F PRC with an existing Media28 slot A layout
 
 This build narrows a display adjustment to Facebook base windows requesting 2× HDR headroom. Highlights can look dimmer. The framework change passed a 240-case simulation. The signed images booted with encrypted storage and enforcing SELinux on the test unit. Scrolling tests still recorded dropped frames.
 
-Download **all 16 numbered ZIP parts**. Check PARTS.sha256, join in order, check ARCHIVE.sha256 and use a ZIP64 extractor. Verify all ten images against SHA256SUMS. See VERIFICATION.md for the hardware results. GitHub's automatic source archives do not contain ROM images. Do not use Media22 tools.
+**[Download the complete Media32 ROM from SourceForge](https://downloads.sourceforge.net/project/y700-cos17-port/Media32/Y700-TB9707F-EX01-Media32.zip)** · [SHA-256](https://sourceforge.net/projects/y700-cos17-port/files/Media32/Y700-TB9707F-EX01-Media32.zip.sha256/download)
+
+The single ZIP is 8,096,820,741 bytes. Check it against ARCHIVE.sha256 and extract with a ZIP64-capable tool. Skip reassembly if using this file.
+
+Alternatively, download **all 16 numbered ZIP parts** from GitHub. Check PARTS.sha256, join in order, check ARCHIVE.sha256 and use a ZIP64 extractor. Verify all ten images against SHA256SUMS. See VERIFICATION.md for the hardware results. GitHub's automatic source archives do not contain ROM images. Do not use Media22 tools.
 
 [Download instructions](https://github.com/SCP120/y700-cos17-port/blob/release/media32/DOWNLOADS.md) · [Upgrade requirements](https://github.com/SCP120/y700-cos17-port/blob/release/media32/INSTALL.md)
 
